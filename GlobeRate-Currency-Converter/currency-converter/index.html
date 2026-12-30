@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlobeRate — Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-icon">◎</span> Globe<span>Rate</span></a>
+    <nav><a class="active" href="#converter">Converter</a><a href="#trend">Market trend</a></nav>
+    <div class="live"><i></i> Live exchange data</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div class="eyebrow"><span>✦</span> CURRENCY EXCHANGE, SIMPLIFIED</div>
+      <h1>Money moves.<br><em>Stay in the know.</em></h1>
+      <p>Convert currencies in seconds and explore how exchange rates move over time.</p>
+    </section>
+    <section class="workspace" id="converter">
+      <div class="converter-card">
+        <div class="card-heading"><div><span class="section-kicker">CONVERTER</span><h2>Make your move</h2></div><span class="secure">↗ Market rates</span></div>
+        <div class="currency-fields">
+          <div class="currency-box">
+            <label for="amount">YOU SEND</label><input id="amount" type="number" min="0" step="any" value="100">
+            <div class="select-wrap"><span class="flag" id="fromFlag">🇺🇸</span><select id="fromCurrency"></select><span class="chevron">⌄</span></div>
+          </div>
+          <button class="swap" id="swapBtn" aria-label="Swap currencies">⇅</button>
+          <div class="currency-box">
+            <label>YOU RECEIVE</label><div class="result-amount" id="result">—</div>
+            <div class="select-wrap"><span class="flag" id="toFlag">🇮🇳</span><select id="toCurrency"></select><span class="chevron">⌄</span></div>
+          </div>
+        </div>
+        <div class="rate-line"><span id="rateText">Fetching latest exchange rate…</span><span class="update-dot"></span></div>
+        <button class="convert-btn" id="convertBtn">Convert currency <span>→</span></button>
+        <p class="disclaimer">Rates are indicative and may differ from those offered by banks or payment providers.</p>
+      </div>
+      <aside class="country-card">
+        <div class="country-top"><span class="section-kicker">COUNTRY SPOTLIGHT</span><span class="globe">◉</span></div>
+        <h3>Your currencies,<br>around the world.</h3>
+        <div class="country-pair">
+          <div class="country">
+            <div class="flag-photo" id="fromPhoto"><img alt="Origin country flag" src="https://flagcdn.com/w320/us.png"></div>
+            <strong id="fromCountry">United States</strong><small id="fromCode">USD · US Dollar</small>
+          </div>
+          <div class="flight">✈</div>
+          <div class="country">
+            <div class="flag-photo" id="toPhoto"><img alt="Destination country flag" src="https://flagcdn.com/w320/in.png"></div>
+            <strong id="toCountry">India</strong><small id="toCode">INR · Indian Rupee</small>
+          </div>
+        </div>
+        <div class="country-note"><span>✦</span> One world. Many ways to pay.</div>
+      </aside>
+    </section>
+    <section class="trend-card" id="trend">
+      <div class="trend-head"><div><span class="section-kicker">EXCHANGE RATE HISTORY</span><h2>Follow the movement</h2><p id="chartSubtitle">Historical exchange-rate variation</p></div>
+        <div class="range-tabs"><button data-range="1M">1M</button><button data-range="3M" class="selected">3M</button><button data-range="6M">6M</button><button data-range="1Y">1Y</button></div>
+      </div>
+      <div class="chart-wrap"><canvas id="rateChart"></canvas><div class="chart-loading" id="chartLoading">Loading historical rates…</div></div>
+      <div class="chart-foot"><span><i class="legend-dot"></i> Exchange rate</span><span id="chartFootText">1 USD = — INR</span></div>
+    </section>
+    <footer><span class="brand small">◎ Globe<span>Rate</span></span><span>Exchange data via Frankfurter · Built for curious minds</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body></html>
